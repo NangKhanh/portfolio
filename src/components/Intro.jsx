@@ -71,7 +71,7 @@ export default function Intro({ onComplete }) {
 
       <h2
         ref={nameRef}
-        className="font-medium leading-[1.05] tracking-[-0.02em] text-foreground text-[clamp(2.2rem,8vw,6.5rem)]"
+        className="break-words font-medium leading-[1.12] tracking-[-0.01em] text-foreground text-[clamp(2.2rem,8vw,6.5rem)]"
       >
         <span className="sr-only">{name}</span>
         <span aria-hidden="true">

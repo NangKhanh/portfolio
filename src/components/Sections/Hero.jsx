@@ -67,7 +67,7 @@ export default function Hero() {
             </div>
           </Fade>
 
-          <h1 className="mt-10 max-w-5xl text-[clamp(2.6rem,7.5vw,6.5rem)] font-medium leading-[1.02] tracking-[-0.02em] text-foreground">
+          <h1 className="mt-10 max-w-5xl break-words text-[clamp(2.2rem,7.5vw,6.25rem)] font-medium leading-[1.12] tracking-[-0.01em] text-foreground">
             <SplitWords
               text="Building digital products that feel premium, fast, and intentional."
               play={introDone}

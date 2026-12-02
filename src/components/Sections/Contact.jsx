@@ -80,9 +80,9 @@ export default function Contact() {
           <Magnetic strength={0.2}>
             <a
               href="mailto:nguyennangkhanh311202@gmail.com"
-              className="group inline-flex items-center gap-4 border-b border-border pb-3 text-[clamp(1.4rem,3.5vw,2.6rem)] font-medium leading-tight text-foreground transition-colors hover:text-muted-foreground"
+              className="group flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border pb-3 text-[clamp(1.15rem,4vw,2.6rem)] font-medium leading-tight text-foreground transition-colors hover:text-muted-foreground"
             >
-              nguyennangkhanh311202@gmail.com
+              <span className="min-w-0 break-words">nguyennangkhanh311202@gmail.com</span>
               <ArrowUpRight className="h-6 w-6 shrink-0 text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-foreground" />
             </a>
           </Magnetic>
@@ -101,18 +101,18 @@ export default function Contact() {
                   href={item.href}
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                  className="group flex items-center gap-4 py-5"
+                  className="group grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 py-5 sm:grid-cols-[auto_7rem_1fr_auto]"
                 >
                   <span className="text-muted transition-colors group-hover:text-foreground">
                     {item.icon}
                   </span>
-                  <span className="w-28 shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                     {item.label}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[14px] text-foreground md:text-[15px]">
+                  <span className="col-span-2 min-w-0 break-words text-[14px] text-foreground sm:col-span-1 md:text-[15px]">
                     {item.value}
                   </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                  <ArrowUpRight className="hidden h-4 w-4 shrink-0 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground sm:block" />
                 </a>
               </Reveal>
             ))}
