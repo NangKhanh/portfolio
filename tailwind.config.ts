@@ -34,8 +34,8 @@ export default {
         disabled: "var(--disabled)",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-        display: ['"Instrument Serif"', "Georgia", "serif"],
+        sans: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+        display: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
         mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       borderRadius: {
