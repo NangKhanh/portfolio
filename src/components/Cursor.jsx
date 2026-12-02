@@ -3,9 +3,14 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import { isTouch, prefersReducedMotion } from "../lib/gsap";
 
 /**
- * Monochrome custom cursor: a fast dot + a trailing ring that expands on
- * interactive elements. Uses mix-blend-difference so it stays visible on
- * both the Black and Paper themes.
+ * Custom cursor rendered as three independent layers:
+ *  1. An inverted "lens" annulus (mix-blend-difference), restricted to the
+ *     region between the outer border and the center dot.
+ *  2. A fixed-color outer border — never inverted.
+ *  3. A fixed-color center dot — never inverted.
+ *
+ * Only the ring-shaped area between the border and the dot inverts the
+ * content underneath it.
  */
 export default function Cursor() {
   const [visible, setVisible] = useState(false);
@@ -53,17 +58,45 @@ export default function Cursor() {
 
   if (!visible) return null;
 
+  const ringStyle = {
+    x: ringX,
+    y: ringY,
+    width: 40,
+    height: 40,
+    marginLeft: -20,
+    marginTop: -20,
+  };
+
+  const ringMotion = {
+    animate: { scale: hovering ? 1.5 : 1, opacity: pressed ? 0.5 : 1 },
+    transition: { type: "spring", stiffness: 260, damping: 22 },
+  };
+
   return (
     <>
+      {/* Inverted lens — only the annulus between border and dot inverts */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[100] hidden rounded-full bg-white mix-blend-difference md:block"
-        style={{ x: dotX, y: dotY, width: 8, height: 8, marginLeft: -4, marginTop: -4 }}
+        className="pointer-events-none fixed left-0 top-0 z-[100] hidden md:block"
+        style={{
+          ...ringStyle,
+          mixBlendMode: "difference",
+          background:
+            "radial-gradient(circle, rgba(255,255,255,0) 0 4px, #fff 5px 18px, rgba(255,255,255,0) 19px 100%)",
+        }}
+        {...ringMotion}
       />
+
+      {/* Outer border — fixed color, never inverted */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[100] hidden rounded-full border border-white mix-blend-difference md:block"
-        style={{ x: ringX, y: ringY, width: 40, height: 40, marginLeft: -20, marginTop: -20 }}
-        animate={{ scale: hovering ? 1.5 : 1, opacity: pressed ? 0.5 : 1 }}
-        transition={{ type: "spring", stiffness: 260, damping: 22 }}
+        className="pointer-events-none fixed left-0 top-0 z-[100] hidden rounded-full border border-white md:block"
+        style={ringStyle}
+        {...ringMotion}
+      />
+
+      {/* Center dot — fixed color, never inverted */}
+      <motion.div
+        className="pointer-events-none fixed left-0 top-0 z-[100] hidden rounded-full bg-white md:block"
+        style={{ x: dotX, y: dotY, width: 8, height: 8, marginLeft: -4, marginTop: -4 }}
       />
     </>
   );
