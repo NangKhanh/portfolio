@@ -1,8 +1,14 @@
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { NextSeo } from "next-seo";
 import { Link } from "react-scroll";
-import Reveal from "../Reveal";
+import { useUi } from "../../lib/ui-context";
+import Magnetic from "../motion/Magnetic";
+import Parallax from "../motion/Parallax";
+import SplitWords from "../motion/SplitWords";
 import TypewriterText from "../TypewriterText";
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const metrics = [
   { value: "2+ yrs", label: "Shipping production products" },
@@ -10,18 +16,21 @@ const metrics = [
   { value: "Fast", label: "UX-first implementation style" },
 ];
 
-const capabilities = [
-  "Complex dashboards and internal tools",
-  "Smooth product landing pages and webviews",
-  "Fullstack delivery with React, Next.js, Node.js",
-];
-
-const focus = [
-  { label: "Focus", value: "Design-aware frontend systems" },
-  { label: "Approach", value: "Clean code with motion that serves the product" },
-];
+function Fade({ children, delay = 0, className = "", introDone }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 20 }}
+      animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={{ duration: 0.8, delay, ease: EASE }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export default function Hero() {
+  const { introDone } = useUi();
   const texts = [
     "ReactJS experiences",
     "NextJS interfaces",
@@ -36,31 +45,49 @@ export default function Hero() {
         title="Portfolio | Nguyen Nang Khanh"
         description="Frontend-focused fullstack developer building polished product experiences."
       />
-      <section id="hero" className="section flex min-h-screen items-center">
-        <div className="container-x w-full py-32 md:py-40">
-          <div className="max-w-4xl">
-            <Reveal>
-              <p className="eyebrow">Frontend-focused fullstack developer</p>
-            </Reveal>
+      <section
+        id="hero"
+        className="section flex min-h-screen flex-col justify-between overflow-hidden"
+      >
+        <Parallax
+          amount={50}
+          className="pointer-events-none absolute -right-10 top-20 hidden select-none opacity-[0.12] lg:block"
+        >
+          <span className="font-mono text-[clamp(10rem,24vw,22rem)] font-medium leading-none text-foreground">
+            00
+          </span>
+        </Parallax>
 
-            <Reveal delay={0.08}>
-              <h1 className="display mt-6">
-                Building digital products that feel premium, fast, and intentional.
-              </h1>
-            </Reveal>
+        <div className="container-x w-full pt-32 md:pt-40">
+          <Fade introDone={introDone} delay={0.05}>
+            <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+              <span>Portfolio ©2026</span>
+              <span className="hidden sm:inline">Frontend-focused fullstack developer</span>
+              <span>Based in Vietnam</span>
+            </div>
+          </Fade>
 
-            <Reveal delay={0.16}>
-              <p className="copy mt-8 max-w-2xl text-lg md:text-xl">
-                I am Nguyen Nang Khanh, a frontend-focused fullstack developer
-                turning product requirements into{" "}
-                <span className="font-medium text-foreground">
-                  <TypewriterText text={texts} delay={70} infinite />
-                </span>
-              </p>
-            </Reveal>
+          <h1 className="mt-10 max-w-5xl text-[clamp(2.6rem,7.5vw,6.5rem)] font-medium leading-[1.02] tracking-[-0.02em] text-foreground">
+            <SplitWords
+              text="Building digital products that feel premium, fast, and intentional."
+              play={introDone}
+              stagger={0.04}
+            />
+          </h1>
 
-            <Reveal delay={0.24}>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+          <Fade introDone={introDone} delay={0.35} className="mt-8 max-w-2xl">
+            <p className="text-[15px] leading-[1.75] text-muted-foreground md:text-lg">
+              I am Nguyen Nang Khanh, a frontend-focused fullstack developer
+              turning product requirements into{" "}
+              <span className="font-medium text-foreground">
+                <TypewriterText text={texts} delay={70} infinite />
+              </span>
+            </p>
+          </Fade>
+
+          <Fade introDone={introDone} delay={0.45} className="mt-10">
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Magnetic>
                 <Link
                   to="experience"
                   smooth
@@ -71,6 +98,8 @@ export default function Hero() {
                   View Experience
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
+              </Magnetic>
+              <Magnetic>
                 <Link
                   to="contact"
                   smooth
@@ -80,59 +109,21 @@ export default function Hero() {
                 >
                   Let&apos;s Talk
                 </Link>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.3}>
-            <div className="mt-20 grid grid-cols-1 gap-8 border-t border-border pt-10 sm:grid-cols-3 sm:gap-6">
-              {metrics.map((metric) => (
-                <div key={metric.label} className="sm:pr-6">
-                  <div className="font-display text-4xl text-foreground">
-                    {metric.value}
-                  </div>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                    {metric.label}
-                  </p>
-                </div>
-              ))}
+              </Magnetic>
             </div>
-          </Reveal>
+          </Fade>
+        </div>
 
-          <div className="mt-20 grid gap-12 border-t border-border pt-10 lg:grid-cols-[1.4fr_1fr]">
-            <Reveal>
-              <div>
-                <p className="eyebrow">What I build</p>
-                <ul className="mt-8 space-y-5">
-                  {capabilities.map((item, index) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-5 border-b border-border pb-5 last:border-0"
-                    >
-                      <span className="font-mono text-[12px] text-muted">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-[15px] leading-6 text-foreground md:text-[16px]">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div className="space-y-8">
-                {focus.map((item) => (
-                  <div key={item.label}>
-                    <p className="eyebrow">{item.label}</p>
-                    <p className="mt-3 text-[15px] leading-6 text-foreground">
-                      {item.value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
+        <div className="mt-20 border-t border-border">
+          <div className="container-x grid grid-cols-1 gap-8 py-10 sm:grid-cols-3">
+            {metrics.map((metric, i) => (
+              <Fade key={metric.label} introDone={introDone} delay={0.5 + i * 0.08} className="sm:pr-6">
+                <div className="text-4xl text-foreground">{metric.value}</div>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  {metric.label}
+                </p>
+              </Fade>
+            ))}
           </div>
         </div>
       </section>

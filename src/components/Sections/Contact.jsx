@@ -8,7 +8,9 @@ import {
   Phone,
 } from "lucide-react";
 import { useState } from "react";
+import Magnetic from "../motion/Magnetic";
 import Reveal from "../Reveal";
+import SectionHeading from "../SectionHeading";
 
 const contactItems = [
   {
@@ -67,56 +69,59 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <div className="container-x py-24 md:py-32">
-        <div className="grid gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
-          <div>
-            <Reveal>
-              <p className="eyebrow">Get In Touch</p>
-              <h2 className="title mt-6">
-                Let&apos;s build something that feels sharp from the first
-                interaction.
-              </h2>
-              <p className="copy mt-6">
-                For product roles, freelance work, or collaborations, reach out
-                with the scope and I can respond quickly. I am especially
-                interested in products that need both strong implementation and
-                better presentation.
-              </p>
-            </Reveal>
+        <SectionHeading
+          index="04"
+          eyebrow="Get In Touch"
+          title="Let's build something that feels sharp from the first interaction."
+          copy="For product roles, freelance work, or collaborations, reach out with the scope and I can respond quickly. I am especially interested in products that need both strong implementation and better presentation."
+        />
 
-            <div className="mt-10">
-              {contactItems.map((item, index) => (
-                <Reveal
-                  key={item.label}
-                  delay={index * 0.06}
-                  y={12}
-                  className="border-t border-border last:border-b"
+        <Reveal className="mt-14">
+          <Magnetic strength={0.2}>
+            <a
+              href="mailto:nguyennangkhanh311202@gmail.com"
+              className="group inline-flex items-center gap-4 border-b border-border pb-3 text-[clamp(1.4rem,3.5vw,2.6rem)] font-medium leading-tight text-foreground transition-colors hover:text-muted-foreground"
+            >
+              nguyennangkhanh311202@gmail.com
+              <ArrowUpRight className="h-6 w-6 shrink-0 text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-foreground" />
+            </a>
+          </Magnetic>
+        </Reveal>
+
+        <div className="mt-16 grid gap-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+          <div className="mt-6">
+            {contactItems.map((item, index) => (
+              <Reveal
+                key={item.label}
+                delay={index * 0.05}
+                y={12}
+                className="border-t border-border last:border-b"
+              >
+                <a
+                  href={item.href}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                  className="group flex items-center gap-4 py-5"
                 >
-                  <a
-                    href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                    className="group flex items-center gap-4 py-5"
-                  >
-                    <span className="text-muted transition-colors group-hover:text-foreground">
-                      {item.icon}
-                    </span>
-                    <span className="w-28 shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                      {item.label}
-                    </span>
-                    <span className="min-w-0 flex-1 truncate text-[14px] text-foreground md:text-[15px]">
-                      {item.value}
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
-                  </a>
-                </Reveal>
-              ))}
-            </div>
+                  <span className="text-muted transition-colors group-hover:text-foreground">
+                    {item.icon}
+                  </span>
+                  <span className="w-28 shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                    {item.label}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[14px] text-foreground md:text-[15px]">
+                    {item.value}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                </a>
+              </Reveal>
+            ))}
           </div>
 
           <div className="space-y-6">
             <Reveal delay={0.1} className="panel p-6 md:p-8">
               <p className="eyebrow">Why work together</p>
-              <h3 className="mt-4 font-display text-3xl text-foreground">
+              <h3 className="mt-4 text-2xl text-foreground">
                 Professional output, not generic portfolio work
               </h3>
 

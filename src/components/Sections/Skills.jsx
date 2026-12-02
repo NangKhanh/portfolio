@@ -1,5 +1,6 @@
 import { Code2, Layers3, Rocket } from "lucide-react";
 import Reveal from "../Reveal";
+import SectionHeading from "../SectionHeading";
 
 const skillGroups = [
   {
@@ -63,28 +64,23 @@ export default function Skills() {
   return (
     <section id="skills" className="section">
       <div className="container-x py-24 md:py-32">
-        <Reveal className="max-w-3xl">
-          <p className="eyebrow">Technical Range</p>
-          <h2 className="title mt-6">
-            A practical stack shaped around modern product work.
-          </h2>
-          <p className="copy mt-6">
-            I am strongest when product quality depends on both engineering
-            fundamentals and visual refinement. The focus is not only which
-            tools I know, but how I use them to ship clean experiences faster.
-          </p>
-        </Reveal>
+        <SectionHeading
+          index="02"
+          eyebrow="Technical Range"
+          title="A practical stack shaped around modern product work."
+          copy="I am strongest when product quality depends on both engineering fundamentals and visual refinement. The focus is not only which tools I know, but how I use them to ship clean experiences faster."
+        />
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {skillGroups.map((group, index) => (
-            <Reveal key={group.title} delay={index * 0.1} className="panel p-6">
+            <Reveal key={group.title} delay={index * 0.1} className="group panel p-6">
               <div className="flex items-center gap-3 text-muted">
                 {group.icon}
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em]">
                   {group.title}
                 </span>
               </div>
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">
+              <p className="mt-4 text-sm leading-6 text-muted-foreground transition-colors group-hover:text-foreground">
                 {group.description}
               </p>
             </Reveal>
@@ -95,16 +91,16 @@ export default function Skills() {
           <div>
             <Reveal>
               <p className="eyebrow">How I usually work</p>
-              <ol className="mt-8 space-y-0">
+              <ol className="mt-8">
                 {workflow.map((step, index) => (
                   <li
                     key={step}
-                    className="flex items-start gap-5 border-b border-border py-4 first:border-t"
+                    className="group flex items-start gap-5 border-b border-border py-4 first:border-t"
                   >
                     <span className="font-mono text-[12px] text-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-[15px] leading-6 text-foreground">
+                    <span className="text-[15px] leading-6 text-foreground transition-colors group-hover:text-muted-foreground">
                       {step}
                     </span>
                   </li>

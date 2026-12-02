@@ -1,4 +1,8 @@
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { gsap, prefersReducedMotion } from "../../lib/gsap";
 import Reveal from "../Reveal";
+import SectionHeading from "../SectionHeading";
 
 const experiences = [
   {
@@ -67,45 +71,77 @@ const experiences = [
 ];
 
 export default function WorkExperience() {
+  const listRef = useRef(null);
+  const lineRef = useRef(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    const line = lineRef.current;
+    if (!list || !line || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        line,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: list,
+            start: "top 75%",
+            end: "bottom 85%",
+            scrub: true,
+          },
+        }
+      );
+    }, list);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section id="experience" className="section">
       <div className="container-x py-24 md:py-32">
-        <Reveal className="max-w-3xl">
-          <p className="eyebrow">Experience Timeline</p>
-          <h2 className="title mt-6">
-            A progression shaped by real product delivery.
-          </h2>
-          <p className="copy mt-6">
-            My experience spans internal tools, SEO-focused pages, product
-            webviews, and systems that needed both speed and maintainability.
-            The common pattern is shipping usable software, not just demos.
-          </p>
-        </Reveal>
+        <SectionHeading
+          index="03"
+          eyebrow="Experience Timeline"
+          title="A progression shaped by real product delivery."
+          copy="My experience spans internal tools, SEO-focused pages, product webviews, and systems that needed both speed and maintainability. The common pattern is shipping usable software, not just demos."
+        />
 
-        <div className="mt-16">
-          {experiences.map((exp, index) => (
-            <Reveal
-              key={`${exp.company}-${exp.year}`}
-              delay={Math.min(index * 0.04, 0.16)}
-              y={16}
-              className="group grid gap-2 border-t border-border py-8 first:border-t-0 sm:grid-cols-[220px_1fr] sm:gap-8"
-            >
-              <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
-                {exp.year}
-              </p>
-              <div>
-                <h3 className="text-[17px] font-medium text-foreground">
-                  {exp.position}
-                </h3>
-                <p className="mt-1 text-[14px] text-muted-foreground">
-                  {exp.company}
+        <div ref={listRef} className="relative mt-16">
+          <div className="absolute left-0 top-0 hidden h-full w-px bg-border md:block">
+            <div ref={lineRef} className="h-full w-px origin-top bg-foreground" />
+          </div>
+
+          <div className="md:pl-10">
+            {experiences.map((exp, index) => (
+              <Reveal
+                key={`${exp.company}-${exp.year}`}
+                delay={Math.min(index * 0.03, 0.12)}
+                y={16}
+                className="group grid gap-2 border-t border-border py-8 first:border-t-0 sm:grid-cols-[210px_1fr] sm:gap-8"
+              >
+                <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted transition-colors group-hover:text-foreground">
+                  {exp.year}
                 </p>
-                <p className="mt-3 max-w-2xl text-[14px] leading-6 text-muted-foreground">
-                  {exp.description}
-                </p>
-              </div>
-            </Reveal>
-          ))}
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-[17px] font-medium text-foreground transition-transform duration-300 group-hover:translate-x-1">
+                      {exp.position}
+                    </h3>
+                    <p className="mt-1 text-[14px] text-muted-foreground">
+                      {exp.company}
+                    </p>
+                    <p className="mt-3 max-w-2xl text-[14px] leading-6 text-muted-foreground">
+                      {exp.description}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-muted opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground group-hover:opacity-100" />
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

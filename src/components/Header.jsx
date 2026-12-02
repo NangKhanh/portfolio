@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-scroll";
+import Magnetic from "./motion/Magnetic";
 
 const navItems = [
   { id: "about", label: "About" },
@@ -20,7 +21,7 @@ function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-primary"
+      className="fixed inset-x-0 top-0 z-[55] h-[2px] origin-left bg-primary"
       style={{ scaleX }}
     />
   );
@@ -61,16 +62,13 @@ export default function Header() {
         }`}
       >
         <div className="container-x flex h-16 items-center justify-between">
-          <Link
-            to="hero"
-            smooth
-            duration={700}
-            className="cursor-pointer"
-          >
-            <span className="font-display text-xl leading-none tracking-tight text-foreground">
-              Nguyen Nang Khanh
-            </span>
-          </Link>
+          <Magnetic strength={0.25}>
+            <Link to="hero" smooth duration={700} className="block cursor-pointer">
+              <span className="text-[15px] font-medium tracking-tight text-foreground">
+                Nguyen Nang Khanh
+              </span>
+            </Link>
+          </Magnetic>
 
           <nav className="hidden items-center gap-8 md:flex">
             {navItems.map((item) => (
@@ -80,7 +78,7 @@ export default function Header() {
                 smooth
                 duration={700}
                 offset={-80}
-                className="cursor-pointer font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+                className="nav-link cursor-pointer font-mono text-[12px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
               </Link>

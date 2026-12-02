@@ -1,4 +1,5 @@
 import Layout from "../components/Layout";
+import Marquee from "../components/Marquee";
 import Hero from "../components/Sections/Hero";
 import About from "../components/Sections/About";
 import Skills from "../components/Sections/Skills";
@@ -10,12 +11,12 @@ export default function Home() {
     <>
       <Layout>
         <Hero />
+        <Marquee />
         <About />
         <Skills />
         <WorkExperience />
         <Contact />
       </Layout>
     </>
-
   );
 }
