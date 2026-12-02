@@ -1,16 +1,39 @@
+import { motion } from "framer-motion";
+
 export default function Footer() {
+  const stack = ["React", "Next.js", "TypeScript", "Node.js"];
+
   return (
-    <footer className="relative z-10 border-t border-white/[0.08] bg-[#100d0c]/60 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 text-sm text-[#ccbfb4] md:flex-row md:items-center md:justify-between md:px-10">
+    <footer className="border-t border-border">
+      <div className="container-x flex flex-col gap-10 py-14 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-base font-semibold text-[#fff5ea]">Nguyen Nang Khanh</p>
-          <p>Frontend-focused fullstack engineer building polished digital products.</p>
+          <p className="font-display text-2xl text-foreground">Nguyen Nang Khanh</p>
+          <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
+            Frontend-focused fullstack engineer building polished digital products.
+          </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.24em] text-[#9ea8a9]">
-          <span>React</span>
-          <span>Next.js</span>
-          <span>TypeScript</span>
-          <span>Node.js</span>
+
+        <div className="flex flex-col gap-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+            Stack
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            {stack.map((item) => (
+              <span
+                key={item}
+                className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-foreground"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-border">
+        <div className="container-x flex flex-col gap-2 py-6 text-[12px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Nguyen Nang Khanh</p>
+          <p>Built with Next.js · Deployed on Vercel</p>
         </div>
       </div>
     </footer>

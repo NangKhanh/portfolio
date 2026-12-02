@@ -2,195 +2,195 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 31 24% 8%;
-    --foreground: 44 33% 95%;
-    --card: 30 20% 11%;
-    --card-foreground: 44 33% 95%;
-    --popover: 30 20% 11%;
-    --popover-foreground: 44 33% 95%;
-    --primary: 26 88% 63%;
-    --primary-foreground: 24 45% 10%;
-    --secondary: 180 44% 42%;
-    --secondary-foreground: 44 33% 95%;
-    --muted: 26 18% 18%;
-    --muted-foreground: 32 14% 72%;
-    --accent: 17 61% 22%;
-    --accent-foreground: 44 33% 95%;
-    --destructive: 0 72% 52%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 27 16% 24%;
-    --input: 27 16% 24%;
-    --ring: 26 88% 63%;
-    --chart-1: 26 88% 63%;
-    --chart-2: 180 44% 42%;
-    --chart-3: 340 69% 63%;
-    --chart-4: 48 93% 69%;
-    --chart-5: 215 72% 63%;
-    --radius: 1.5rem;
-  }
+/* ------------------------------------------------------------------
+   Raw neutral palettes (light -> dark)
 
+   Black uses the provided scale; Paper mirrors the same structure with
+   warm, paper-inspired values. Semantic tokens are defined separately
+   below and are the ONLY values components may reference.
+------------------------------------------------------------------ */
+
+:root {
+  /* Black — raw scale */
+  --neutral-200: #cecdc3;
+  --neutral-300: #b7b5ab;
+  --neutral-400: #9f9d96;
+  --neutral-500: #878580;
+  --neutral-600: #6f6e69;
+  --neutral-700: #575653;
+  --neutral-800: #403e3c;
+  --neutral-850: #343331;
+  --neutral-900: #282726;
+  --neutral-950: #1c1b1a;
+  --neutral-black: #100f0f;
+}
+
+[data-theme="paper"] {
+  /* Paper — raw scale (warm paper) */
+  --neutral-50: #faf7f0;
+  --neutral-100: #f4f0e6;
+  --neutral-200: #ece6d8;
+  --neutral-300: #e1d9c6;
+  --neutral-400: #c9c1ae;
+  --neutral-500: #8a8372;
+  --neutral-600: #6a6355;
+  --neutral-700: #4e4840;
+  --neutral-800: #37332c;
+  --neutral-900: #26231e;
+  --neutral-950: #1c1913;
+  --neutral-black: #14110c;
+}
+
+/* ------------------------------------------------------------------
+   Semantic tokens
+------------------------------------------------------------------ */
+
+:root {
+  --background: var(--neutral-black);
+  --foreground: var(--neutral-200);
+  --surface: var(--neutral-950);
+  --surface-secondary: var(--neutral-900);
+  --border: var(--neutral-800);
+  --muted: var(--neutral-500);
+  --muted-foreground: var(--neutral-400);
+  --primary: var(--neutral-200);
+  --primary-foreground: var(--neutral-black);
+  --secondary: var(--neutral-850);
+  --secondary-foreground: var(--neutral-200);
+  --hover: var(--neutral-900);
+  --active: var(--neutral-850);
+  --disabled: var(--neutral-600);
+  --ring: var(--neutral-500);
+  --radius: 0.5rem;
+}
+
+[data-theme="paper"] {
+  --background: var(--neutral-100);
+  --foreground: var(--neutral-950);
+  --surface: var(--neutral-50);
+  --surface-secondary: var(--neutral-200);
+  --border: var(--neutral-300);
+  --muted: var(--neutral-500);
+  --muted-foreground: var(--neutral-600);
+  --primary: var(--neutral-950);
+  --primary-foreground: var(--neutral-100);
+  --secondary: var(--neutral-200);
+  --secondary-foreground: var(--neutral-950);
+  --hover: var(--neutral-200);
+  --active: var(--neutral-300);
+  --disabled: var(--neutral-400);
+  --ring: var(--neutral-500);
+}
+
+@layer base {
   * {
-    @apply border-border;
+    border-color: var(--border);
   }
 
   html {
-    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: "Inter", "Avenir Next", "Segoe UI", sans-serif;
-    background-image:
-      radial-gradient(circle at top left, rgba(241, 150, 92, 0.18), transparent 28%),
-      radial-gradient(circle at 80% 10%, rgba(53, 154, 162, 0.18), transparent 26%),
-      radial-gradient(circle at 50% 90%, rgba(205, 104, 124, 0.12), transparent 24%),
-      linear-gradient(180deg, #120d0c 0%, #19110f 34%, #0e1116 100%);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
   ::selection {
-    background: rgba(247, 151, 82, 0.35);
-    color: #fff7f0;
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  .section-shell {
-    @apply relative overflow-hidden border-b border-white/[0.08];
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-6 md:px-10;
   }
 
-  .section-container {
-    @apply relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:px-10 md:py-28;
+  .section {
+    @apply relative border-b border-border;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-[#f7b57c] backdrop-blur-md;
+    @apply inline-block font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground;
+  }
+
+  .display {
+    @apply font-display text-[clamp(2.4rem,5.5vw,4.5rem)] font-normal leading-[1.04] tracking-[-0.02em] text-foreground;
+  }
+
+  .title {
+    @apply font-display text-[clamp(1.8rem,3.4vw,2.6rem)] font-normal leading-[1.1] tracking-[-0.015em] text-foreground;
+  }
+
+  .copy {
+    @apply text-[15px] leading-[1.75] text-muted-foreground md:text-[16px];
   }
 
   .panel {
-    @apply rounded-[28px] border border-white/10 bg-white/[0.06] shadow-[0_30px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl;
+    @apply rounded-lg border border-border bg-surface transition-colors;
   }
 
-  .panel-soft {
-    @apply rounded-[24px] border border-white/[0.08] bg-white/[0.04] backdrop-blur-md;
+  .panel-secondary {
+    @apply rounded-lg border border-border bg-surface-secondary transition-colors;
   }
 
-  .section-title {
-    @apply text-3xl font-semibold leading-tight text-[#fff5ea] sm:text-4xl md:text-5xl;
+  .chip {
+    @apply inline-flex items-center rounded-full border border-border px-3.5 py-1.5 font-mono text-[12px] text-muted-foreground transition-colors hover:text-foreground;
   }
 
-  .section-copy {
-    @apply text-[15px] leading-7 text-[#d5c8bf] md:text-lg md:leading-8;
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-[14px] font-medium text-primary-foreground transition-colors hover:opacity-80;
   }
 
-  .grid-overlay {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 90px 90px;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 90%);
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-border px-6 py-3 text-[14px] font-medium text-foreground transition-colors hover:bg-hover;
   }
 
-  .animated-border {
-    position: relative;
-  }
-
-  .animated-border::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(247, 151, 82, 0.65), rgba(73, 181, 186, 0.35), rgba(250, 225, 108, 0.45));
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0.85;
-    pointer-events: none;
-  }
-
-  .floating-orb {
-    @apply absolute rounded-full blur-3xl;
-    animation: drift 12s ease-in-out infinite;
+  .link-muted {
+    @apply inline-flex items-center gap-1.5 text-[14px] font-medium text-muted-foreground transition-colors hover:text-foreground;
   }
 }
 
-@media (max-width: 767px) {
-  @layer components {
-    .eyebrow {
-      @apply backdrop-blur-0;
-      background-color: rgba(29, 23, 21, 0.9);
-    }
-
-    .panel {
-      @apply backdrop-blur-sm;
-      background-color: rgba(24, 19, 17, 0.88);
-    }
-
-    .panel-soft {
-      @apply backdrop-blur-0;
-      background-color: rgba(28, 22, 20, 0.92);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-    }
-  }
-}
-
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(0, -18px, 0) scale(1.08);
-  }
-}
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.9;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes marquee-y {
-  0% {
-    transform: translateY(0);
-  }
-
-  100% {
-    transform: translateY(-50%);
-  }
-}
-
-.marquee-column {
-  animation: marquee-y 22s linear infinite;
-}
-
-.marquee-column.reverse {
-  animation-direction: reverse;
-}
-
+/* Minimal, neutral scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(247, 151, 82, 0.8), rgba(73, 181, 186, 0.65));
+  background: var(--border);
   border-radius: 999px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
